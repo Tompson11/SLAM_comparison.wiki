@@ -116,7 +116,7 @@
 
 #### 3. outdoor3
 
-- **采集路线**：从艺术博物馆水池出发，在内场游走后回到原点：
+- **采集路线**：从伟清楼出发，环绕附近建筑一周后返回原点：
  <img src="https://github.com/Tompson11/SLAM_comparison/blob/master/image/satellite/outdoor3.png" alt="" align="center"/>
 
 - **定位结果**：
@@ -138,21 +138,36 @@
 |  ![LIOM_demo](https://github.com/Tompson11/SLAM_comparison/blob/master/image/map/outdoor3/LIOMmerge.png)    |      |
 |   **LIOM**   ||
 
-- 结论：该数据集实际走了一个闭环，可以看到，所有方法都出现了明显的漂移，这是由于采集路线上存在一段公路，其几何特征较少。而使用了IMU紧耦合的三种方案`LINS`,`LIOM`和`LIO-SAM`漂移较少，说明高频IMU起到了一定的约束作用，而`LeGo-LOAM`产生了相当严重的漂移，可能是由于地面点缺乏导致。
+- **结论**：
+从定位结果来看，IMU紧耦合且存在回环检测的`LIO-SAM`成功地闭合了回环，其他方案都发生了明显漂移，其中，`LeGo-LOAM`在***z***方向产生了相当离谱的估计，这是由于点云中地面点较少，不能很好地约束住***z***方向,而使用了IMU紧耦合的另外两种`LINS`,`LIOM`较之`ALOAM`漂移较少，证明高频IMU起到了一定的约束作用。<br/>
+从建图结果来看，`LIO-SAM`由于闭合了回环，建立了全局一致的地图。而其他方案建立的地图中则可以看出明显的漂移，例如图中左下角显示了起点处地图的侧视图，可以看到除`LIO-SAM`外，其他方案的地图都出现明显的分层现象，这就是***z***方向漂移的结果。
 
 #### 4. outdoor4
 
-- 采集地点：从伟清楼出发，与outdoor3方向相反地环绕附近建筑一周后返回原点，全长约550m![image-20200729121332169](/home/zhangzhuo/.config/Typora/typora-user-images/image-20200729121332169.png)
+- **采集路线**：从伟清楼出发，与outdoor3方向相反地环绕附近建筑一周后返回原点：
+ <img src="https://github.com/Tompson11/SLAM_comparison/blob/master/image/satellite/outdoor4.png" alt="" align="center"/>
 
-- 结果：
+- **定位结果**：
 
-![image-20200729115800229](/home/zhangzhuo/.config/Typora/typora-user-images/image-20200729115800229.png)
+   <img src="https://github.com/Tompson11/SLAM_comparison/blob/master/image/result/outdoor4/3D.png" alt="" align="center"/>
 
-![image-20200729115816313](/home/zhangzhuo/.config/Typora/typora-user-images/image-20200729115816313.png)
+<img src="https://github.com/Tompson11/SLAM_comparison/blob/master/image/result/outdoor4/2D.png" alt="" align="center"/>
 
-![image-20200729115828416](/home/zhangzhuo/.config/Typora/typora-user-images/image-20200729115828416.png)
+<img src="https://github.com/Tompson11/SLAM_comparison/blob/master/image/result/outdoor4/xyz.png" alt="" align="center"/>
 
-结论：该数据集实际走了一个闭环，可以看到，只有`LIO-SAM`很好地实现了闭合，但其在闭合回环时将误差分散到了环路中的其它部分，因而轨迹看起来比起其它方法有个旋转。并且，`LIO-SAM`对高度有很好的约束，其轨迹估计的z起伏在合理范围内。
+- **建图结果**：
+
+|      |      |
+| :----: | :----: |
+|  ![ALOAM](https://github.com/Tompson11/SLAM_comparison/blob/master/image/map/outdoor4/ALOAMmerge.png)    |       ![LeGo_demo](https://github.com/Tompson11/SLAM_comparison/blob/master/image/map/outdoor4/LeGomerge.png) |
+|   **ALOAM**   | **LeGo_LOAM**     |
+|  ![LINS_demo](https://github.com/Tompson11/SLAM_comparison/blob/master/image/map/outdoor4/LINSmerge.png)    |       ![LIO_demo](https://github.com/Tompson11/SLAM_comparison/blob/master/image/map/outdoor4/LIO-SAMmerge.png) |
+|   **LINS**   | **LIO-SAM**     |
+|  ![LIOM_demo](https://github.com/Tompson11/SLAM_comparison/blob/master/image/map/outdoor4/LIOMmerge.png)    |      |
+|   **LIOM**   ||
+
+**结论**：
+<br>从定位结果来看，只有`LIO-SAM`很好地闭合了回环，但其在闭合回环时将误差分散到了环路中的其它部分，因而轨迹看起来比起其它方法有个旋转。并且，`LIO-SAM`对高度有很好的约束，其轨迹估计的z起伏在合理范围内。
 
 #### 5. aggressive
 
