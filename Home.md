@@ -49,8 +49,8 @@
 - **IMU的校正**：在每次采集数据前，我都将IMU的z轴与重力加速度重新对齐，方法是利用手机软件（如：水平仪，[AIDA64](https://www.aida64.com/)等）测量，寻找到一个较好的水平面，将实验设备置于其上，利用Mtmanager对IMU进行Alignment Reset，实现z轴的重置。
 
 - **IMU初值**：IMU紧耦合算法中需要提供IMU的初始零偏（bias）和噪声方差，而每段数据在开始时的一段时间内实验设备都是静止的，因而我利用这段时间内（约5s）的IMU测量值进行了零偏和噪声的估计。需要注意的是，由于IMU是粘贴在Lidar外壳上的，而Lidar在扫描时会引起外壳周期性的振动，这也反映在了IMU的测量值中，如下图：
-
-  ![]()
+![imu_acc_meas](https://github.com/Tompson11/SLAM_comparison/tree/master/image/others/imu_acc_meas.png)
+![imu_acc_meas](https://github.com/Tompson11/SLAM_comparison/tree/master/image/others/imu_gyr_meas.png)
 
   x轴和y轴的加速度ax，ay和角速度wx,wy有明显的周期性，周期为雷达的扫描周期。而经过进一步的DFT分析，可以发现ax，ay，wx，wy，wz在10Hz和40Hz的频谱分量最高，说明雷达振动的基波和4次谐波影响较大。为了去除振动影响，我暂时采取了时域拟合的方法，利用基波和4次谐波的组合来拟合测量信号，使得总误差最小，然后将拟合出的振动信号从测量信号中减去，将所得信号的均值和方差作为IMU的零偏和噪声方差。
 
