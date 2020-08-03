@@ -49,9 +49,10 @@
 - **IMU的校正**：在每次采集数据前，我都将IMU的z轴与重力加速度重新对齐，方法是利用手机软件（如：水平仪，[AIDA64](https://www.aida64.com/)等）测量，寻找到一个较好的水平面，将实验设备置于其上，利用Mtmanager对IMU进行Alignment Reset，实现z轴的重置。
 
 - **IMU初值**：IMU紧耦合算法中需要提供IMU的初始零偏（bias）和噪声方差，而每段数据在开始时的一段时间内实验设备都是静止的，因而我利用这段时间内（约5s）的IMU测量值进行了零偏和噪声的估计。需要注意的是，由于IMU是粘贴在Lidar外壳上的，而Lidar在扫描时会引起外壳周期性的振动，这也反映在了IMU的测量值中，如下图：
-![imu_acc_meas](https://github.com/Tompson11/SLAM_comparison/tree/master/image/others/imu_acc_meas.png)
-![imu_acc_meas](https://github.com/Tompson11/SLAM_comparison/tree/master/image/others/imu_gyr_meas.png)
-
+<div>
+<img src="https://github.com/Tompson11/SLAM_comparison/blob/master/image/others/imu_acc_meas.png" alt="acc_meas" width="40%" hspace="4%"/>
+<img src="https://github.com/Tompson11/SLAM_comparison/blob/master/image/others/imu_gyr_meas.png" alt="imu_gyr_meas" width="40%" hspace="4%"/>
+</div>
   x轴和y轴的加速度ax，ay和角速度wx,wy有明显的周期性，周期为雷达的扫描周期。而经过进一步的DFT分析，可以发现ax，ay，wx，wy，wz在10Hz和40Hz的频谱分量最高，说明雷达振动的基波和4次谐波影响较大。为了去除振动影响，我暂时采取了时域拟合的方法，利用基波和4次谐波的组合来拟合测量信号，使得总误差最小，然后将拟合出的振动信号从测量信号中减去，将所得信号的均值和方差作为IMU的零偏和噪声方差。
 
   
@@ -59,17 +60,25 @@
 #### 1. museum_out
 
 - **采集路线**：从艺术博物馆停车场出发，环绕外围一周后来到伟清楼旁空地。
+ <img src="https://github.com/Tompson11/SLAM_comparison/blob/master/image/satellite/museum_out.png" alt="" align="center"/>
 
-  ![](https://github.com/Tompson11/SLAM_comparison/tree/master/image/result/museum_out/2D.png)
+- **定位结果**：
 
-- **结果**：
+   <img src="https://github.com/Tompson11/SLAM_comparison/blob/master/image/result/museum_out/3D.png" alt="" align="center"/>
 
-  <img src="https://github.com/Tompson11/SLAM_comparison/tree/master/image/result/museum_out/2D.png" alt="image-20200729103215355" style="zoom:200%;" />
+<img src="https://github.com/Tompson11/SLAM_comparison/blob/master/image/result/museum_out/2D.png" alt="" align="center"/>
 
-<img src="/home/zhangzhuo/.config/Typora/typora-user-images/image-20200729103258838.png" alt="image-20200729103258838" style="zoom:200%;" />
+<img src="https://github.com/Tompson11/SLAM_comparison/blob/master/image/result/museum_out/xyz.png" alt="" align="center"/>
 
-<img src="/home/zhangzhuo/.config/Typora/typora-user-images/image-20200729103340010.png" alt="image-20200729103340010" style="zoom:200%;" />
-
+- **建图结果**：
+|      |      |
+| :----: | :----: |
+|  ![ALOAM_demo](https://github.com/Tompson11/SLAM_comparison/blob/master/image/demo/ALOAM_demo.gif)    |       ![LeGo_demo](https://github.com/Tompson11/SLAM_comparison/blob/master/image/demo/LeGo_demo.gif) |
+|   **ALOAM**   | **LeGo_LOAM**     |
+|  ![LINS_demo](https://github.com/Tompson11/SLAM_comparison/blob/master/image/demo/LINS_demo.gif)    |       ![LIO_demo](https://github.com/Tompson11/SLAM_comparison/blob/master/image/demo/LIO-SAM_demo.gif) |
+|   **LINS**   | **LIO-SAM**     |
+|  ![LIOM_demo](https://github.com/Tompson11/SLAM_comparison/blob/master/image/demo/LIOM_demo.gif)    |      |
+|   **LIOM**   ||
 - **结论**：可以看到，各种算法在xy的估计上比较接近，分歧主要在z的估计上。根据实际情况，起点和终点的高度差$ \Delta Z $并不是很大，而使用了IMU紧耦合的算法最终的$ \Delta Z $都较大，而未使用IMU的`ALOAM`和IMU松耦合的`LeGo-LOAM`的$ \Delta Z $都较小，说明IMU并未能很好地提供位姿约束。
 
 #### 2. museum_in
