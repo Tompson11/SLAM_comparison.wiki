@@ -42,6 +42,7 @@
 | outdoor4   | 2020.7.27 | 10Hz Lidar+ 400Hz IMU | 562m | 回环           |
 | aggresive  | 2020.7.27 | 10Hz Lidar+ 400Hz IMU | 138m | 回环，剧烈运动 |
 
+
 **说明**
 
 - **两日的数据**：由于在7.25采集的两段数据中没有明显看出加入IMU的优势，于是在7.27我将IMU频率调高至`LINS`，`LIOM`和`LIO-SAM`所采用的400Hz后又采集了三段数据。
@@ -71,14 +72,16 @@
 <img src="https://github.com/Tompson11/SLAM_comparison/blob/master/image/result/museum_out/xyz.png" alt="" align="center"/>
 
 - **建图结果**：
+
 |      |      |
 | :----: | :----: |
-|  ![ALOAM_demo](https://github.com/Tompson11/SLAM_comparison/blob/master/image/demo/ALOAM_demo.gif)    |       ![LeGo_demo](https://github.com/Tompson11/SLAM_comparison/blob/master/image/demo/LeGo_demo.gif) |
+|  ![ALOAM_demo](https://github.com/Tompson11/SLAM_comparison/tree/master/image/map/museum_out/ALOAM.png)    |       ![LeGo_demo](https://github.com/Tompson11/SLAM_comparison/tree/master/image/map/museum_out/LeGo.png) |
 |   **ALOAM**   | **LeGo_LOAM**     |
-|  ![LINS_demo](https://github.com/Tompson11/SLAM_comparison/blob/master/image/demo/LINS_demo.gif)    |       ![LIO_demo](https://github.com/Tompson11/SLAM_comparison/blob/master/image/demo/LIO-SAM_demo.gif) |
+|  ![LINS_demo](https://github.com/Tompson11/SLAM_comparison/tree/master/image/map/museum_out/LINS.png)    |       ![LIO_demo](https://github.com/Tompson11/SLAM_comparison/tree/master/image/map/museum_out/LIO-SAM.png) |
 |   **LINS**   | **LIO-SAM**     |
-|  ![LIOM_demo](https://github.com/Tompson11/SLAM_comparison/blob/master/image/demo/LIOM_demo.gif)    |      |
+|  ![LIOM_demo](https://github.com/Tompson11/SLAM_comparison/tree/master/image/map/museum_out/LIOM.png)    |      |
 |   **LIOM**   ||
+
 - **结论**：可以看到，各种算法在xy的估计上比较接近，分歧主要在z的估计上。根据实际情况，起点和终点的高度差$ \Delta Z $并不是很大，而使用了IMU紧耦合的算法最终的$ \Delta Z $都较大，而未使用IMU的`ALOAM`和IMU松耦合的`LeGo-LOAM`的$ \Delta Z $都较小，说明IMU并未能很好地提供位姿约束。
 
 #### 2. museum_in
