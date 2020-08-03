@@ -167,9 +167,33 @@
 |   **LIOM**   ||
 
 **结论**：
-<br>从定位结果来看，只有`LIO-SAM`很好地闭合了回环，但其在闭合回环时将误差分散到了环路中的其它部分，因而轨迹看起来比起其它方法有个旋转。并且，`LIO-SAM`对高度有很好的约束，其轨迹估计的z起伏在合理范围内。
+<br>从定位结果来看，只有`LIO-SAM`很好地闭合了回环。`LeGo-LOAM`再次发生了退化，估计效果不佳，而`LINS`和`LIOM`在z方向产生了明显漂移，`ALOAM`在y和z方向都产生了明显漂移，说明IMU还是起到了一定的约束作用。
+<br>从建图结果来看，`LIO-SAM`得到了全局一致的地图，而其他方法由于漂移建图效果不太理想，例如图中的左下部分显示了起点处地图的俯视图，可以看到除`LIO-SAM`外都存在分层现象，这是z方向漂移的结果，而`ALOAM`和`LeGo-LOAM`还可以看出明显的平行相似结构（如柱子和右侧墙壁），这是y方向漂移的结果。
+
 
 #### 5. aggressive
+- **采集路线**：从伟清楼出发，在伟清楼，英士楼和刘卿楼围城的空地上行走，途中伴随有跑步后骤停，猛烈转弯等剧烈动作，最终回到原点：
+ <img src="https://github.com/Tompson11/SLAM_comparison/blob/master/image/satellite/aggre.png" alt="" align="center"/>
 
+- **定位结果**：
 
+   <img src="https://github.com/Tompson11/SLAM_comparison/blob/master/image/result/aggre/3D.png" alt="" align="center"/>
 
+<img src="https://github.com/Tompson11/SLAM_comparison/blob/master/image/result/aggre/2D.png" alt="" align="center"/>
+
+<img src="https://github.com/Tompson11/SLAM_comparison/blob/master/image/result/aggre/xyz.png" alt="" align="center"/>
+
+- **建图结果**：
+
+|      |      |
+| :----: | :----: |
+|  ![ALOAM](https://github.com/Tompson11/SLAM_comparison/blob/master/image/map/aggre/ALOAM.png)    |       ![LeGo_demo](https://github.com/Tompson11/SLAM_comparison/blob/master/image/map/aggre/LeGo.png) |
+|   **ALOAM**   | **LeGo_LOAM**     |
+|  ![LINS_demo](https://github.com/Tompson11/SLAM_comparison/blob/master/image/map/aggre/LINS.png)    |       ![LIO_demo](https://github.com/Tompson11/SLAM_comparison/blob/master/image/map/aggre/LIO-SAM.png) |
+|   **LINS**   | **LIO-SAM**     |
+|  ![LIOM_demo](https://github.com/Tompson11/SLAM_comparison/blob/master/image/map/aggre/LIOM.png)    |      |
+|   **LIOM**   ||
+
+**结论**：
+<br>从定位结果来看，`LIO-SAM`和`LIOM`很好地闭合了回环。`LINS`和`LIOM`在z方向产生了明显漂移，`ALOAM`在y和z方向都产生了明显漂移，说明IMU还是起到了一定的约束作用。
+<br>从建图结果来看，`LIO-SAM`得到了全局一致的地图，而其他方法由于漂移建图效果不太理想，例如图中的左下部分显示了起点处地图的俯视图，可以看到除`LIO-SAM`外都存在分层现象，这是z方向漂移的结果，而`ALOAM`和`LeGo-LOAM`还可以看出明显的平行相似结构（如柱子和右侧墙壁），这是y方向漂移的结果。
