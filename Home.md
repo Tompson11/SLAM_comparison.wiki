@@ -82,37 +82,61 @@
 |  ![LIOM_demo](https://github.com/Tompson11/SLAM_comparison/blob/master/image/map/museum_out/LIOM.png)    |      |
 |   **LIOM**   ||
 
-- **结论**：可以看到，各种算法在xy的估计上比较接近，分歧主要在z的估计上。根据实际情况，起点和终点的高度差$ \Delta Z $并不是很大，而使用了IMU紧耦合的算法最终的$ \Delta Z $都较大，而未使用IMU的`ALOAM`和IMU松耦合的`LeGo-LOAM`的$ \Delta Z $都较小，说明IMU并未能很好地提供位姿约束。
+- **结论**：
+从定位结果上看，各种算法在***x***，***y***的估计上比较接近，分歧主要在高度***z***的估计上。根据实际情况，起点和终点的高度差并不是很大，`LIO-SAM`和`LeGo-LOAM`在这点上性能较好，其余方案则略有不足。
+从建图结果上看，各算法的建图效果相当，只是`LINS`和`LeGo-LOAM`的地图稍微稀疏一些。
 
 #### 2. museum_in
 
-- **采集路线**：从艺术博物馆水池出发，在空地内行走后返回原点：
+- **采集路线**：从艺术博物馆水池出发，在内场游走后回到原点：
+ <img src="https://github.com/Tompson11/SLAM_comparison/blob/master/image/satellite/museum_in.png" alt="" align="center"/>
 
-  ![image-20200729110254867](/home/zhangzhuo/.config/Typora/typora-user-images/image-20200729110254867.png)
+- **定位结果**：
 
-- **结果**：![image-20200729105149641](/home/zhangzhuo/.config/Typora/typora-user-images/image-20200729105149641.png)
+   <img src="https://github.com/Tompson11/SLAM_comparison/blob/master/image/result/museum_in/3D.png" alt="" align="center"/>
 
-![image-20200729110337023](/home/zhangzhuo/.config/Typora/typora-user-images/image-20200729110337023.png)
+<img src="https://github.com/Tompson11/SLAM_comparison/blob/master/image/result/museum_in/2D.png" alt="" align="center"/>
 
-![image-20200729110353576](/home/zhangzhuo/.config/Typora/typora-user-images/image-20200729110353576.png)
+<img src="https://github.com/Tompson11/SLAM_comparison/blob/master/image/result/museum_in/xyz.png" alt="" align="center"/>
 
-- **结论**：该数据集实际走了一个闭环，可以看到，`ALOAM`很好地实现了闭合，这是由于实验场地面特征丰富带来的结果。而`LIO-SAM`和`LeGo-LOAM`的性能也还不错，接近闭合。`LINS`和`LIOM`则不太理想
+- **建图结果**：
 
-  总的来看，这艺术博物馆采集的这两段数据中`ALOAM`和`LeGo-LOAM`的性能最佳，而其它IMU紧耦合的方案则稍次，说明在几何特征丰富的情况下，Lidar已经能够提供很好的精度，而IMU的加入反而是“画蛇添足”了。为了寻求IMU带来的性能提升，我将IMU的频率设置为了`LINS`,`LIOM`和`LIO-SAM`推荐的高频400Hz，并且又采集了以下3段数据：
+|      |      |
+| :----: | :----: |
+|  ![ALOAM](https://github.com/Tompson11/SLAM_comparison/blob/master/image/map/museum_in/ALOAM.png)    |       ![LeGo_demo](https://github.com/Tompson11/SLAM_comparison/blob/master/image/map/museum_in/LeGo.png) |
+|   **ALOAM**   | **LeGo_LOAM**     |
+|  ![LINS_demo](https://github.com/Tompson11/SLAM_comparison/blob/master/image/map/museum_in/LINS.png)    |       ![LIO_demo](https://github.com/Tompson11/SLAM_comparison/blob/master/image/map/museum_in/LIO-SAM.png) |
+|   **LINS**   | **LIO-SAM**     |
+|  ![LIOM_demo](https://github.com/Tompson11/SLAM_comparison/blob/master/image/map/museum_in/LIOM.png)    |      |
+|   **LIOM**   ||
+
+- **结论**：
+从定位结果看，`LIOM`与其他方法有较大偏移，但轨迹的形状却是相似的，这是由于`LIOM`对IMU和Lidar外参进行了校正，使得坐标系有所偏移。`ALOAM`和`LIOM`很好地闭合了回环，但`LIO-SAM`，`LINS`和`LeGo-LOAM`的性能也还不错，也接近闭合。
+从建图结果上看，各算法的建图效果相当，只是`LINS`和`LeGo-LOAM`的地图稍微稀疏一些。
 
 #### 3. outdoor3
 
-- 采集地点：从伟清楼出发，环绕附近建筑一周后返回原点，全长约482m
+- **采集路线**：从艺术博物馆水池出发，在内场游走后回到原点：
+ <img src="https://github.com/Tompson11/SLAM_comparison/blob/master/image/satellite/outdoor3.png" alt="" align="center"/>
 
-  ![image-20200729114636545](/home/zhangzhuo/.config/Typora/typora-user-images/image-20200729114636545.png)
+- **定位结果**：
 
-- 结果：
+   <img src="https://github.com/Tompson11/SLAM_comparison/blob/master/image/result/outdoor3/3D.png" alt="" align="center"/>
 
-  ![image-20200729114731358](/home/zhangzhuo/.config/Typora/typora-user-images/image-20200729114731358.png)
+<img src="https://github.com/Tompson11/SLAM_comparison/blob/master/image/result/outdoor3/2D.png" alt="" align="center"/>
 
-![image-20200729114755920](/home/zhangzhuo/.config/Typora/typora-user-images/image-20200729114755920.png)
+<img src="https://github.com/Tompson11/SLAM_comparison/blob/master/image/result/outdoor3/xyz.png" alt="" align="center"/>
 
-![image-20200729114813804](/home/zhangzhuo/.config/Typora/typora-user-images/image-20200729114813804.png)
+- **建图结果**：
+
+|      |      |
+| :----: | :----: |
+|  ![ALOAM](https://github.com/Tompson11/SLAM_comparison/blob/master/image/map/outdoor3/ALOAMmerge.png)    |       ![LeGo_demo](https://github.com/Tompson11/SLAM_comparison/blob/master/image/map/outdoor3/LeGomerge.png) |
+|   **ALOAM**   | **LeGo_LOAM**     |
+|  ![LINS_demo](https://github.com/Tompson11/SLAM_comparison/blob/master/image/map/outdoor3/LINSmerge.png)    |       ![LIO_demo](https://github.com/Tompson11/SLAM_comparison/blob/master/image/map/outdoor3/LIO-SAMmerge.png) |
+|   **LINS**   | **LIO-SAM**     |
+|  ![LIOM_demo](https://github.com/Tompson11/SLAM_comparison/blob/master/image/map/outdoor3/LIOMmerge.png)    |      |
+|   **LIOM**   ||
 
 - 结论：该数据集实际走了一个闭环，可以看到，所有方法都出现了明显的漂移，这是由于采集路线上存在一段公路，其几何特征较少。而使用了IMU紧耦合的三种方案`LINS`,`LIOM`和`LIO-SAM`漂移较少，说明高频IMU起到了一定的约束作用，而`LeGo-LOAM`产生了相当严重的漂移，可能是由于地面点缺乏导致。
 
