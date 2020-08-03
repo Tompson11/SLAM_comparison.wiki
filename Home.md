@@ -75,11 +75,11 @@
 
 |      |      |
 | :----: | :----: |
-|  ![ALOAM_demo](https://github.com/Tompson11/SLAM_comparison/tree/master/image/map/museum_out/ALOAM.png)    |       ![LeGo_demo](https://github.com/Tompson11/SLAM_comparison/tree/master/image/map/museum_out/LeGo.png) |
+|  ![ALOAM](https://github.com/Tompson11/SLAM_comparison/blob/master/image/map/museum_out/ALOAM.png)    |       ![LeGo_demo](https://github.com/Tompson11/SLAM_comparison/blob/master/image/map/museum_out/LeGo.png) |
 |   **ALOAM**   | **LeGo_LOAM**     |
-|  ![LINS_demo](https://github.com/Tompson11/SLAM_comparison/tree/master/image/map/museum_out/LINS.png)    |       ![LIO_demo](https://github.com/Tompson11/SLAM_comparison/tree/master/image/map/museum_out/LIO-SAM.png) |
+|  ![LINS_demo](https://github.com/Tompson11/SLAM_comparison/blob/master/image/map/museum_out/LINS.png)    |       ![LIO_demo](https://github.com/Tompson11/SLAM_comparison/blob/master/image/map/museum_out/LIO-SAM.png) |
 |   **LINS**   | **LIO-SAM**     |
-|  ![LIOM_demo](https://github.com/Tompson11/SLAM_comparison/tree/master/image/map/museum_out/LIOM.png)    |      |
+|  ![LIOM_demo](https://github.com/Tompson11/SLAM_comparison/blob/master/image/map/museum_out/LIOM.png)    |      |
 |   **LIOM**   ||
 
 - **结论**：可以看到，各种算法在xy的估计上比较接近，分歧主要在z的估计上。根据实际情况，起点和终点的高度差$ \Delta Z $并不是很大，而使用了IMU紧耦合的算法最终的$ \Delta Z $都较大，而未使用IMU的`ALOAM`和IMU松耦合的`LeGo-LOAM`的$ \Delta Z $都较小，说明IMU并未能很好地提供位姿约束。
